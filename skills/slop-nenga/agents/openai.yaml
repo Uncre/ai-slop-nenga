@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Slop 年賀状"
+  short_description: "初日の出も餅もSaaSにする、編集・印刷できるHTML年賀状を作成"
+  default_prompt: "$slop-nenga で次の元日の年賀状を全部盛りで作って。"

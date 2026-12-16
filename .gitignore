@@ -1,0 +1,12 @@
+*
+!*/
+!/.gitignore
+!/README.md
+!/LICENSE
+!/preview.png
+!/test.py
+!/skills/slop-nenga/SKILL.md
+!/skills/slop-nenga/patterns.md
+!/skills/slop-nenga/scripts/build.py
+!/skills/slop-nenga/agents/openai.yaml
+!/skills/slop-nenga/assets/index.html
