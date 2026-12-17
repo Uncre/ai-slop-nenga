@@ -15,6 +15,18 @@
 - 印刷ははがき縦100×148mmを想定しています。余白と倍率はプレビューで確認してください。
 - 長い行は横に縮むので適宜改行してください。日本語フォントと絵文字の表示は端末に依存します。
 
+### 文面と背景を組み合わせる
+
+文面は初夢クラウド、寝正月の障害報告、お年玉の料金改定、初詣のリリースノート、おせちの年次レポート、親戚会議のAI議事録から選べます。切り替わるのは見出しと本文です。編集済みの場合は確認が出ます。
+
+背景は初夢ネオン、朱の青海波、深緑の市松、桜の花びら、紺碧の雪、墨と金箔、紫の麻の葉、電脳ストライプ、夕焼けの七宝、銀河の星屑の10種類です。文面と背景の組み合わせはHTML保存後も変更できます。
+
+## GitHub Pages で公開する
+
+リポジトリの **Settings → Pages → Build and deployment** で **Deploy from a branch** を選び、ブランチを `main`、フォルダを `/docs` にして **Save** を押します。公開が完了したら **Visit site** から開けます。独自ドメインを使わない場合の公開先は https://uncre.github.io/ai-slop-nenga/ です。
+
+公開対象は [docs/index.html](docs/index.html) です。写真や個人用の保存ファイルを docs に入れないでください。ページは外部サービスに画像や文面を送信しません。
+
 ## Codex で使う
 
 [skills/slop-nenga](skills/slop-nenga) をフォルダごとユーザーの ~/.agents/skills/ にコピーして新しいセッションで呼び出します。yomiyasu のインストールは不要です。
@@ -40,6 +52,8 @@ python skills/slop-nenga/scripts/build.py card.html --year 2027 --sender "もち
 任意で `--copy message.txt`（UTF-8）、`--headline "謹賀新年"`、`--image photo.jpg` を追加します。
 
 ## 開発
+
+編集元は `skills/slop-nenga/assets/index.html` です。変更後はこのファイルを `docs/index.html` にコピーしてください。テストで両者の一致を確認します。
 
 Chromeとuvがある環境で `uv run --no-project --with playwright python test.py` を実行すると、プレビューを更新し、保存と再読込を確認します。サンプルの写真や署名は架空のものだけにしてください。
 

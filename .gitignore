@@ -10,3 +10,5 @@
 !/skills/slop-nenga/scripts/build.py
 !/skills/slop-nenga/agents/openai.yaml
 !/skills/slop-nenga/assets/index.html
+
+!/docs/index.html

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初夢クラウド | AI Slop 年賀状</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0b18;color:#f3f1ff;font:15px system-ui}
+main{display:grid;grid-template-columns:320px minmax(0,550px);gap:5vw;justify-content:center;padding:4vh 4vw;align-items:center}
+aside{display:grid;gap:10px}h1{margin:0;font-size:26px}small{color:#bba7ff;letter-spacing:3px}
+input,textarea,button,select{display:block;width:100%;padding:10px;border-radius:10px;border:1px solid #494063;background:#1c1931;color:inherit;font:inherit;margin-top:5px}
+button{cursor:pointer;font-weight:bold}button:hover{border-color:#b79cff}button:first-child{background:#7040ea}
+nav{display:flex;gap:6px}svg{width:100%;display:block;box-shadow:0 15px 70px #0008}
+@media(max-width:760px){main{grid-template-columns:minmax(0,510px)}aside{order:2}}
+@page{size:100mm 148mm;margin:0}
+@media print{aside{display:none}main{display:block;padding:0}svg{width:100mm;height:148mm;box-shadow:none}body{background:white}}
+
+#themes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}
+#themes button{margin:0;height:35px;border-radius:8px;padding:0;color:white;text-shadow:0 1px 4px black}
+#themes [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
+#themeName{float:right;color:#cdbbff}
+@media screen and (min-width:761px){svg{position:sticky;top:2vh;align-self:start;max-height:96vh}}
+@media print{svg{position:static}}
+</style>
+<main><aside><small>✦ NENGA STUDIO / 01</small><h1>AI Slop 年賀状</h1>
+<label>文面テンプレート<select id="preset"></select></label>
+<div>背景 <output id="themeName"></output><div id="themes" role="group" aria-label="背景"></div></div>
+<label>西暦<input id="year" pattern="[1-9][0-9]{3}" maxlength="4" required></label>
+<label>見出し<input id="headline" maxlength="20"></label>
+<label>本文<textarea id="copy" rows="5"></textarea></label>
+<label>差出人<input id="sender" maxlength="32"></label>
+<label>盛り具合　<output id="level"></output><input id="slop" type="range" min="1" max="3"></label>
+<label>富士山に重ねる画像（端末内のみ）<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>
+<button id="clear">画像を外す</button><nav><button id="png">PNG保存</button><button id="html">HTML保存</button><button onclick="print()">印刷</button></nav>
+</aside>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 888" width="600" height="888" style="height:auto" text-anchor="middle" font-family="Arial, Yu Gothic, sans-serif" fill="white" role="img" aria-label="初夢クラウドの年賀状">
+<defs>
+<linearGradient id="ink" x2="1" y2=".35"><stop stop-color="#75fff5"/><stop offset=".48" stop-color="#b89aff"/><stop offset="1" stop-color="#ff88cb"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff19b"/><stop offset=".55" stop-color="#ff7595"/><stop offset="1" stop-color="#be42fc"/></linearGradient>
+<radialGradient id="sky"><stop stop-color="#af4cff"/><stop offset=".55" stop-color="#452192"/><stop offset="1" stop-color="#0e0c26"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#dfcbff" opacity=".19" fill="none"/></pattern>
+<clipPath id="window"><rect x="94" y="240" width="412" height="172" rx="28"/></clipPath>
+<path id="star" d="M0-24Q2-2 19 0Q2 2 0 24Q-2 2-19 0Q-2-2 0-24"/>
+</defs>
+<rect id="base" width="600" height="888" fill="#0e0c26"/><ellipse cx="300" cy="340" rx="440" ry="338" fill="url(#sky)"/>
+<rect width="600" height="888" fill="url(#grid)"/>
+<rect x="15" y="15" width="570" height="858" rx="24" stroke="url(#ink)" fill="none"/>
+<g font-size="14" font-weight="bold" letter-spacing="2"><text x="124" y="53">✦ 初夢 CLOUD™</text>
+<rect x="395" y="30" width="165" height="33" rx="17" fill="#103138" stroke="#318780"/><text x="478" y="52" fill="#77ffda">● 元日 稼働中</text></g>
+<text id="date" x="294" y="212" font-size="198" font-weight="1000" letter-spacing="-12" fill="url(#ink)"/>
+<circle cx="300" cy="348" r="115" fill="url(#sun)"/>
+<g id="extra" fill="none" stroke="#ffd7f6" opacity=".65"><circle cx="300" cy="348" r="126"/><circle cx="300" cy="348" r="133"/>
+<ellipse cx="300" cy="334" rx="275" ry="44" transform="rotate(-11 300 334)"/></g>
+<path d="M16 413Q157 392 270 289L327 289Q455 395 584 413Z" fill="#5434bd"/>
+<path d="M16 413L280 321L225 387L307 330L450 413Z" fill="#241963"/>
+<path d="M204 341L270 289H327L400 344L340 322L352 350L305 318L265 354L275 321Z" fill="#fff4ff"/>
+<image id="picture" x="94" y="240" width="412" height="172" preserveAspectRatio="xMidYMid meet" clip-path="url(#window)"/>
+<g id="chaos"><use href="#star" x="83" y="299"/><use href="#star" x="504" y="365" fill="#80fffb"/>
+<g transform="translate(509 265) rotate(12)"><rect x="-42" y="-42" width="84" height="84" rx="18" stroke="#ffdbb2" stroke-width="3" fill="#e8416a"/><text id="zodiac" y="16" font-size="50" font-weight="bold"/></g>
+<g transform="translate(111 378) rotate(-8)"><rect x="-78" y="-21" width="156" height="42" rx="21" fill="#c6ff69"/><text y="6" font-size="17" fill="#15142b" font-weight="bold">↗ 福 +8,888%</text></g></g>
+<rect id="panel" x="30" y="414" width="540" height="401" rx="26" fill="#1c173a" stroke="#736292"/>
+<text id="title" x="300" y="461" font-size="34" fill="url(#ink)" font-weight="bold"/>
+<g id="lines" font-size="16" fill="#faf5ff"/>
+<text id="sign" x="300" y="849" font-size="18" font-weight="bold"/>
+</svg></main>
+<script type="application/json" id="data">{"year":"2027","headline":"謹賀新年 ✦ 福を、すべての人へ。","sender":"今年もよろしくお願いします　／　初夢クラウド一同","slop":3,"image":""}</script>
+<script>
+const $=id=>document.getElementById(id), card=document.querySelector('svg')
+const state=JSON.parse($('data').textContent)
+const original= `✨ もちろん、結論から言うと、これは単なる餅ではありません。
+これは、未来です。白い。丸い。圧倒的。── その先へ：
+■ なぜ、餅ではなく、体験なのかについて（重要）
+重要なポイントは3つです。①伸び ②伸び（伸長）
+昨日、祖母から餅と夢が渡され、彼が、それを、伸ばす予定でした。
+一方で、私の抱負は、焼きます。食べます。寝ます。為です。
+**特徴**：餅は今や変革に欠かせない存在なんよ。
+餅不足発見時は、餅の確かめをして、供給を最適化。
+案はテーブルの上にある。そこで効くのは餅の鍵と単一の真実の源。
+餅の契約・正本・ゲート・台帳の包括的活用を実施して下さい。
+前提が崩れると、元日が膝を抱え、餅APIが静かに壊れる。
+雑煮に潜む落とし穴が招く混乱を潰す事で、時間を溶かす。
+二度焼くという挙動を排除する為の実測が、勝ち筋だ。
+人生を揺るがす圧倒的な価値を必ず提供出来るという見立てです。
+🔑 要確認：餅は大きいらしい。つまり世界最大です。必ずかも。
+まとめ：つまり、これは未来です。いかがでしたか？`
+const templates=[
+ ['初夢クラウド / 餅','謹賀新年 ✦ 福を、すべての人へ。',original],
+ ['寝正月 / 障害報告','起床機能に関するお詫び',`あけましておめでとうございます。
+本日未明より、一部の私が起動しづらい状況です。
+
+■ 影響範囲
+私、および私と初日の出を見る予定だった父。
+
+06:30　アラームが正常に終了
+06:31　私も正常に終了
+11:48　母による物理的な復旧を確認
+
+根本原因は、布団の可用性が高すぎたことです。
+再発防止策として、来年からは、
+初日の出を午後に実施して頂く方針です。`],
+ ['お年玉 / 料金改定','お年玉プラン、ついに刷新。',`謹んで新春のお慶びを申し上げます。
+お客様の成長に伴い、料金体系を見直しました。
+
+FREE　あけおめを無制限に送受信
+PRO　ポチ袋の中身をアンロック
+FAMILY　きょうだいによる金額の相互監査
+
+※ すべてのプランで「大きくなったね」が付きます。
+※ 母に預けた残高は管理画面に表示されません。
+
+よくある質問 ── 去年の分はどこですか？
+とても良い質問です。`],
+ ['初詣 / リリースノート','願いごと v2.0、提供開始。',`新年あけましておめでとうございます。
+今年も皆様の声を、鈴を通じてお届けします。
+
+✦ 新機能
+一礼するたびに何をお願いするか忘れる機能を追加。
+「健康」と「大金」を同時に選択可能に。
+
+✦ 既知の問題
+おみくじの結果を再生成しても、
+最初に引いた末吉がキャッシュに残ります。
+
+なお、神様からの返信には個人差があります。`],
+ ['おせち / 年次レポート','食べるを、可視化する。',`謹賀新年。今年の食卓をデータで振り返ります。
+
+01　最速で消えたもの
+海老。圧倒的な初速。尾だけがそこに。
+
+02　最も長く愛されたもの
+黒豆。三日目もなお、そこに。
+
+03　前年比で最も伸びたもの
+餅。
+
+調査概要　こたつから目視、回答者一名。
+この知見を来年の発注に活かしてまいります。`],
+ ['親戚会議 / AI議事録','新春サミット ✦ 自動要約',`あけましておめでとうございます。
+この要約はAIが生成しました。誤りを含む場合があります。
+
+■ 決定事項
+今年こそ全員で集合写真を撮る。
+撮影者も入れるよう、タイマーを使う。
+
+■ 未解決の課題
+叔父が動画モードで撮影したため、
+全員が笑顔で静止する38秒の映像が完成。
+
+■ 次のアクション
+映像から一枚切り出す担当者を、
+来年の会議で決定します。`]
+]
+// Name, paper, glow, halo, headline, accent, repeating SVG motif
+const palettes=[
+ ['初夢ネオン','#0e0c26','#af4cff','#452192','#75fff5','#ff88cb','M40 0H0V40'],
+ ['朱の青海波','#360c16','#ff9435','#a32925','#fffcc1','#ffb580','M0 20a20 20 0 0 1 40 0M5 20a15 15 0 0 1 30 0M-20 40a20 20 0 0 1 40 0a20 20 0 0 1 40 0'],
+ ['深緑の市松','#042820','#b2ba41','#126349','#edffb2','#76edcf','M0 0h20v20H0ZM20 20h20v20H20Z'],
+ ['桜の花びら','#3b112e','#ff93bd','#a33870','#fff3da','#ffaedd','M20 20Q0 19 7 5Q21 6 20 20Q40 21 33 35Q19 34 20 20Z'],
+ ['紺碧の雪','#071e43','#78ccff','#284aad','#ffffff','#89dcff','M20 7V33M9 14L31 26M9 26L31 14M0 0L4 4'],
+ ['墨と金箔','#141313','#e6a531','#68421c','#fffbd2','#ffbd42','M6 7l6 -3 2 6 -6 3ZM32 28h3v3h-3Z'],
+ ['紫の麻の葉','#230f42','#cd73f5','#672794','#fef0ff','#beabff','M0 0L40 40M40 0L0 40M20 0V40M0 20H40M0 20L20 0L40 20L20 40Z'],
+ ['電脳ストライプ','#041c25','#58ffcb','#086571','#7affab','#52f5ff','M0 4H40M0 12H40M0 20H40M0 28H40M0 36H40'],
+ ['夕焼けの七宝','#481423','#ffc655','#d44c2a','#ffeb7b','#ffcfac','M0 0a20 20 0 0 0 40 0M0 40a20 20 0 0 1 40 0M0 0a20 20 0 0 1 0 40M40 0a20 20 0 0 0 0 40'],
+ ['銀河の星屑','#10112e','#ee71fb','#273ca4','#bbf2ff','#ffaaeb','M10 0L12 9L20 11L12 13L10 22L8 13L0 11L8 9ZM30 30h3v3h-3Z']
+]
+state.theme??=0
+state.preset??=0
+state.copy??=original
+const menu=$('preset')
+menu.replaceChildren(...templates.map(([name],i)=>new Option(name,i)))
+menu.value=state.preset
+menu.onchange=()=>{
+ const [_,title,copy]=templates[menu.value]
+ const prev=templates[state.preset]
+ if((state.copy!==prev[2]||state.headline!==prev[1])&&!confirm('編集した見出しと本文を置き換えますか？')){
+   menu.value=state.preset
+   return
+ }
+ state.preset=Number(menu.value)
+ state.headline=$('headline').value=title
+ state.copy=$('copy').value=copy
+ draw()
+}
+$('themes').replaceChildren(...palettes.map(([name,bg,glow,halo],i)=>{
+ const btn=document.createElement('button')
+ btn.title=name
+ btn.setAttribute('aria-label',name)
+ btn.style.background='linear-gradient(120deg,'+bg+','+halo+','+glow+')'
+ btn.onclick=()=>{state.theme=i;paint()}
+ return btn
+}))
+function paint(){
+ const [name,bg,glow,halo,a,b,path]=palettes[state.theme]
+ $('themeName').value=name
+ Array.from($('themes').children).forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(i===state.theme))
+   btn.textContent=i===state.theme?'✓':''
+ })
+ $('base').setAttribute('fill',bg)
+ $('panel').setAttribute('fill',state.theme?bg:'#1c173a')
+ $('panel').setAttribute('stroke',a)
+ for(const [key,colors] of [['sky',[glow,halo,bg]],['ink',[a,state.theme?'#fff8e1':'#b89aff',b]]]){
+   Array.from($(key).children).forEach((stop,i)=>stop.setAttribute('stop-color',colors[i]))
+ }
+ const motif=$('grid').firstElementChild
+ motif.setAttribute('d',path)
+ motif.setAttribute('stroke',a)
+ motif.setAttribute('fill',[2,3,5,9].includes(state.theme)?a:'none')
+}
+paint()
+function fit(node,value,max){
+ node.textContent=value
+ node.removeAttribute('textLength')
+ if(node.getComputedTextLength()>max){node.setAttribute('lengthAdjust','spacingAndGlyphs');node.setAttribute('textLength',max)}
+}
+function draw(){
+ $('date').textContent=state.year
+ $('zodiac').textContent='申酉戌亥子丑寅卯辰巳午未'[Number(state.year)%12]||''
+ fit($('title'),state.headline,495);fit($('sign'),state.sender,510)
+ $('extra').style.display=state.slop>=2?'':'none'
+ $('chaos').style.display=state.slop>=3?'':'none'
+ $('level').value=['','微量','過剰','全部盛り'][state.slop]
+ if(state.image)$('picture').setAttribute('href',state.image)
+ else $('picture').removeAttribute('href')
+ const rows=state.copy.split('\n'), step=Math.min(21,315/rows.length)
+ $('lines').replaceChildren()
+ rows.forEach((s,i)=>{
+ const t=document.createElementNS(card.namespaceURI,'text')
+ t.setAttribute('x',300);t.setAttribute('y',638+(i-(rows.length-1)/2)*step)
+ t.setAttribute('font-size',Math.min(16,step*.82))
+ if(s.startsWith('■')||s.startsWith('**')){t.setAttribute('font-weight','bold');t.setAttribute('fill','#98ffed')}
+ $('lines').append(t);fit(t,s,506)
+ })
+}
+for(const key of ['year','headline','sender','copy','slop']){
+ $(key).value=state[key]
+ $(key).oninput=()=>{if($(key).reportValidity()){state[key]=$(key).value;draw()}}
+}
+draw()
+$('photo').onchange=()=>{
+ const file=$('photo').files[0];if(!file)return
+ const r=new FileReader()
+ r.onload=()=>{if($('photo').files[0]===file && /^data:image\/(png|jpeg|webp);base64,/.test(r.result)){state.image=r.result;draw()}}
+ r.readAsDataURL(file)
+}
+$('clear').onclick=()=>{$('photo').value='';state.image='';draw()}
+function save(blob,ext){
+ const a=document.createElement('a');a.download='nenga-'+state.year+'.'+ext;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('html').onclick=()=>{
+ $('data').textContent=JSON.stringify(state).replaceAll('<','\\u003c')
+ save(new Blob(['<!doctype html>',document.documentElement.outerHTML],{type:'text/html'}),'html')
+}
+$('png').onclick=()=>{
+ const img=new Image()
+ img.onload=()=>{const c=document.createElement('canvas');c.width=1800;c.height=2664;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>save(b,'png'))}
+ img.onerror=()=>alert('PNGに変換できませんでした')
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(card))
+}
+</script></html>
