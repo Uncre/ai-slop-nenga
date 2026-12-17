@@ -1,6 +1,21 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>初夢クラウド | AI Slop 年賀状</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Slop 年賀状 | 初夢クラウド</title>
+<meta name="description" content="寝正月を障害報告に、お年玉を料金改定に。6つの文面と10種類の背景で、AIっぽさ全開の年賀状を作ろう。">
+<meta name="theme-color" content="#0c0b18">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="初夢クラウド">
+<meta property="og:title" content="AI Slop 年賀状 | 初夢クラウド">
+<meta property="og:description" content="寝正月を障害報告に、お年玉を料金改定に。6つの文面と10種類の背景で、AIっぽさ全開の年賀状を作ろう。">
+<meta property="og:url" content="/">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Slop 年賀状と、初日の出に富士山を重ねた2027年の作例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0b18;color:#f3f1ff;font:15px system-ui}
 main{display:grid;grid-template-columns:320px minmax(0,550px);gap:5vw;justify-content:center;padding:4vh 4vw;align-items:center}
@@ -18,8 +33,19 @@ nav{display:flex;gap:6px}svg{width:100%;display:block;box-shadow:0 15px 70px #00
 #themeName{float:right;color:#cdbbff}
 @media screen and (min-width:761px){svg{position:sticky;top:2vh;align-self:start;max-height:96vh}}
 @media print{svg{position:static}}
-</style>
-<main><aside><small>✦ NENGA STUDIO / 01</small><h1>AI Slop 年賀状</h1>
+header{padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #393252;background:linear-gradient(110deg,#231847,#100f23)}
+header h1{font-size:clamp(20px,4vw,29px);letter-spacing:-.03em}
+header b{background:linear-gradient(100deg,#75fff5,#b89aff,#ff88cb);background-clip:text;color:transparent}
+header p{font-size:14px;color:#d7cdef;margin:4px 0 0}
+header a{color:#93ffdf;text-decoration:none;white-space:nowrap;border:1px solid #416561;padding:7px 12px;border-radius:24px;font:14px monospace}
+header a:hover{background:#153137}
+@media(max-width:550px){header{flex-wrap:wrap;gap:8px}header p{font-size:12px}header a{font-size:12px;padding:4px 8px}}
+@media print{header{display:none}}
+</style></head><body>
+<header><div><h1><b>✦ AI Slop</b> 年賀状</h1>
+<p>寝正月を障害報告に。お年玉を料金改定に。</p></div>
+<a href="https://github.com/Uncre/ai-slop-nenga" target="_blank" rel="noopener noreferrer">GitHub ↗</a></header>
+<main><aside><small>✦ NENGA STUDIO / 初夢クラウド</small>
 <label>文面テンプレート<select id="preset"></select></label>
 <div>背景 <output id="themeName"></output><div id="themes" role="group" aria-label="背景"></div></div>
 <label>西暦<input id="year" pattern="[1-9][0-9]{3}" maxlength="4" required></label>
@@ -254,4 +280,4 @@ $('png').onclick=()=>{
  img.onerror=()=>alert('PNGに変換できませんでした')
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(card))
 }
-</script></html>
+</script></body></html>

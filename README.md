@@ -21,9 +21,11 @@
 
 背景は初夢ネオン、朱の青海波、深緑の市松、桜の花びら、紺碧の雪、墨と金箔、紫の麻の葉、電脳ストライプ、夕焼けの七宝、銀河の星屑の10種類です。文面と背景の組み合わせはHTML保存後も変更できます。
 
-## GitHub Pages で公開する
+## Cloudflare Pages で公開する
 
-リポジトリの **Settings → Pages → Build and deployment** で **Deploy from a branch** を選び、ブランチを `main`、フォルダを `/docs` にして **Save** を押します。公開が完了したら **Visit site** から開けます。独自ドメインを使わない場合の公開先は https://uncre.github.io/ai-slop-nenga/ です。
+Git連携でこのリポジトリを選び、ルートディレクトリはリポジトリ直下、出力ディレクトリは `docs` に設定します。ビルドコマンドは不要です。
+
+共有画像は `docs/og.png`（1200×630px）です。`functions/index.js` がアクセス先のドメインに合わせて OGP の URL を絶対URLにします。この処理には Pages Functions が必要です。`docs` だけを手動アップロードすると画像のURLは相対指定のままです。
 
 公開対象は [docs/index.html](docs/index.html) です。写真や個人用の保存ファイルを docs に入れないでください。ページは外部サービスに画像や文面を送信しません。
 
