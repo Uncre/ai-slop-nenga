@@ -14,3 +14,6 @@
 !/docs/index.html
 !/functions/index.js
 !/docs/og.png
+!/build.mjs
+!/build.test.mjs
+/dist/

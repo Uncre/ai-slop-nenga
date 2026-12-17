@@ -21,13 +21,21 @@
 
 背景は初夢ネオン、朱の青海波、深緑の市松、桜の花びら、紺碧の雪、墨と金箔、紫の麻の葉、電脳ストライプ、夕焼けの七宝、銀河の星屑の10種類です。文面と背景の組み合わせはHTML保存後も変更できます。
 
-## Cloudflare Pages で公開する
+## Cloudflare Workers で公開する
 
-Git連携でこのリポジトリを選び、ルートディレクトリはリポジトリ直下、出力ディレクトリは `docs` に設定します。ビルドコマンドは不要です。
+Workers Builds のルートをリポジトリ直下にして、以下を設定します。
 
-共有画像は `docs/og.png`（1200×630px）です。`functions/index.js` がアクセス先のドメインに合わせて OGP の URL を絶対URLにします。この処理には Pages Functions が必要です。`docs` だけを手動アップロードすると画像のURLは相対指定のままです。
+| 項目 | 設定 |
+| --- | --- |
+| Settings → Build → Build variables and secrets | `SITE_URL` に公開サイトの HTTPS オリジンを指定（末尾の / は任意） |
+| Build command | `node build.mjs` |
+| Deploy command | `npx wrangler deploy --name ai-slop-nenga --assets ./dist` |
 
-公開対象は [docs/index.html](docs/index.html) です。写真や個人用の保存ファイルを docs に入れないでください。ページは外部サービスに画像や文面を送信しません。
+別の Worker 名を使う場合は `--name` の値を変更してください。設定を保存して再デプロイします。プレビュービルドを使う場合も同じ変数と出力先を指定します。
+
+`SITE_URL` はビルド時に読み取ります。実行時の変数だけを設定しても反映されません。値は公開HTMLに含まれるため秘密情報は入れないでください。未設定、HTTP、認証情報、パス、クエリ、フラグメントがある場合はビルドが失敗します。
+
+`node build.mjs` は `docs/index.html` の `og:url`、`og:image`、`twitter:image` を絶対URLにして、共有画像とともにGit管理外の `dist/` に書き出します。デプロイには専用の空の作業環境を使い、個人用ファイルを dist に置かないでください。ローカルでは Node.js 22 で `node --test build.test.mjs` を実行できます。
 
 ## Codex で使う
 
